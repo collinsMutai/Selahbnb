@@ -1,10 +1,15 @@
-/* GENERAL SLIDER STYLES */
+
+/* ==============================
+   GENERAL SLIDER STYLES
+============================== */
+
 .hero-slider {
   position: relative;
   width: 100%;
-  height: 100vh; /* Full height hero */
-  overflow: hidden; /* Hide overflow initially */
-  
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .hero-slide {
@@ -12,38 +17,56 @@
   inset: 0;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   transition: background-image 0.8s ease-in-out;
 }
 
-/* HERO CONTENT LAYOUT */
+/* ==============================
+   HERO CONTENT LAYOUT
+============================== */
+
 .hero-content {
   display: grid;
-  grid-template-columns: 50% 50%;  /* Adjust columns for larger screens */
+  grid-template-columns: 50% 50%;
   gap: 20px;
+
   position: absolute;
-  bottom: 20%;
   left: 5%;
   right: 5%;
+  bottom: 5%;
+
   width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+
   z-index: 5;
   align-items: center;
-  padding-right: 5%;
+  padding: 20px 2%;
+
   box-sizing: border-box;
 }
 
-/* CAPTION ANIMATION */
+/* ==============================
+   HERO CAPTION
+============================== */
+
 .hero-caption {
   font-size: 2rem;
   font-family: "Jost", sans-serif;
   color: white;
   text-align: center;
+
   background: rgba(0, 0, 0, 0.4);
   padding: 1rem;
   border-radius: 10px;
+
   transform: translateY(100%);
   opacity: 0;
+
   transition: transform 0.5s ease, opacity 0.5s ease;
+
   margin-bottom: 40px;
+  box-sizing: border-box;
 }
 
 .hero-caption.slide-up {
@@ -51,23 +74,34 @@
   opacity: 1;
 }
 
-/* HERO FORM WRAPPER */
+/* ==============================
+   HERO FORM WRAPPER
+============================== */
+
 .hero-form-wrapper {
   position: relative;
-  z-index: 10;  /* Ensure it appears above other elements */
+  z-index: 10;
+
   width: 100%;
-  height: auto;  /* Allow height to adjust based on content */
-  overflow: visible;  /* Allow form and calendar to overflow */
+  height: auto;
+  min-width: 0;
+
+  overflow: visible;
 }
 
-/* SLIDER ARROWS */
+/* ==============================
+   SLIDER ARROWS
+============================== */
+
 .arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+
   font-size: 2rem;
   color: white;
   background: rgba(0, 0, 0, 0.5);
+
   padding: 10px;
   cursor: pointer;
   z-index: 10;
@@ -85,74 +119,231 @@
   right: 10px;
 }
 
-/* CALENDAR POPUP STYLES */
+/* ==============================
+   CALENDAR POPUP
+============================== */
+
 .calendar-popup {
   position: relative;
   z-index: 50;
+
   background: white;
   padding: 10px;
   border-radius: 8px;
-  max-height: 400px;  /* Set a max height for desktop */
-  overflow-y: auto;   /* Allow vertical scroll */
-  overflow-x: auto;   /* Allow horizontal scroll on mobile */
+
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: auto;
+  box-sizing: border-box;
 }
 
-/* MOBILE VIEW ADJUSTMENTS */
-@media (max-width: 768px) {
-  /* Hero Slider Adjustments */
+/* ==============================
+   TABLET VIEW
+============================== */
+
+@media screen and (max-width: 1024px) {
+
   .hero-slider {
-    height: 110vh;  /* Ensure it covers the screen properly */
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .hero-content {
-    grid-template-columns: 1fr;  /* Stack the content vertically on small screens */
-    width: 100%;
-    left: 0;
-    right: 0;
-    padding-right: 0;
-    align-items: center;
-    top: 150px;
-    bottom: auto;
+    grid-template-columns: 48% 52%;
+    gap: 15px;
+
+    left: 3%;
+    right: 3%;
+    width: 94%;
+
+    bottom: 3%;
+    padding: 15px 1%;
   }
 
-  /* Adjust Caption for Mobile */
   .hero-caption {
-    font-size: 1.5rem;
-    padding: 0.5rem;
-    margin-top: 40px;
+    font-size: 1.7rem;
+    padding: 0.8rem;
+    margin-bottom: 20px;
+  }
+}
+
+/* ==============================
+   MOBILE VIEW
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .hero-slider {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: visible;
+
+    padding-top: 0;
+    padding-bottom: 30px;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    position: relative;
+
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    padding: 140px 15px 30px;
+
+    align-items: center;
+    justify-items: center;
+    box-sizing: border-box;
+  }
+
+  /* FORM FIRST */
+
+  .hero-form-wrapper {
+    order: 1;
+
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+
+    overflow: visible;
+    z-index: 10;
+  }
+
+  /* CAPTION BELOW FORM */
+
+  .hero-caption {
     order: 2;
+
+    width: 100%;
+    max-width: 550px;
+
+    font-size: 1.5rem;
+    padding: 0.8rem;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    text-align: center;
   }
 
-  /* Ensure the Calendar is Scrollable */
+  /* CALENDAR */
+
   .calendar-popup {
-    max-height: 300px;  /* Limit calendar height on mobile */
-    overflow-y: auto;   /* Vertical scroll for mobile */
-    overflow-x: auto;   /* Horizontal scroll if necessary */
+    max-height: 300px;
+    max-width: 100%;
+
+    overflow-y: auto;
+    overflow-x: auto;
   }
 
-  /* Hide Arrows on Mobile */
+  /* HIDE ARROWS */
+
   .arrow {
     display: none;
   }
+}
 
-  /* Hero Form Wrapper Adjustments */
+/* ==============================
+   SMALL MOBILE DEVICES
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .hero-content {
+    padding: 115px 12px 25px;
+    gap: 15px;
+  }
+
+  .hero-caption {
+    font-size: 1.25rem;
+    padding: 0.7rem;
+  }
+
   .hero-form-wrapper {
-    position: relative;
-    z-index: 10;
     width: 100%;
-    height: auto;
-    overflow: visible;
+  }
+
+  .calendar-popup {
+    max-height: 260px;
   }
 }
 
-/* Desktop Specific Adjustments */
-@media (min-width: 769px) {
+/* ==============================
+   VERY SMALL SCREENS
+============================== */
+
+@media screen and (max-width: 360px) {
+
   .hero-content {
-    grid-template-columns: 50% 50%;  /* Two columns for larger screens */
+    padding: 105px 10px 20px;
+  }
+
+  .hero-caption {
+    font-size: 1.1rem;
+  }
+}
+
+/* ==============================
+   SHORT MOBILE SCREENS
+============================== */
+
+@media screen and (max-height: 650px) and (max-width: 768px) {
+
+  .hero-content {
+    padding-top: 100px;
+    gap: 12px;
+  }
+
+  .hero-caption {
+    font-size: 1.2rem;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .calendar-popup {
+    max-height: 220px;
+  }
+}
+
+/* ==============================
+   DESKTOP VIEW
+============================== */
+
+@media screen and (min-width: 769px) {
+
+  .hero-slider {
+    height: 100vh;
+    min-height: 700px;
+  }
+
+  .hero-content {
+    grid-template-columns: 50% 50%;
     gap: 20px;
+
     width: 90%;
     left: 5%;
     right: 5%;
+
+    bottom: 5%;
   }
 
   .hero-caption {
@@ -160,5 +351,16 @@
     padding: 1rem;
     margin-bottom: 40px;
     text-align: center;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-caption {
+    transition: none;
   }
 }

@@ -1,34 +1,60 @@
-/* PayPal Modal Overlay */
+
+/* ==============================
+   PAYPAL MODAL
+============================== */
+
 .paypal-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5); /* Dim background */
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999; /* Make sure it's above other elements */
+  padding: 15px;
+  z-index: 9999;
+  box-sizing: border-box;
 }
 
-/* PayPal Modal Container */
 .paypal-modal {
   background: white;
   padding: 20px;
   border-radius: 8px;
   width: 80%;
   max-width: 500px;
-  max-height: 80vh; /* Set max height for modal */
+  max-height: 80vh;
+  overflow-y: auto;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   position: relative;
   text-align: center;
-  z-index: 10000; /* Higher than overlay */
+  z-index: 10000;
   animation: fadeIn 0.3s ease-out;
-  overflow-y: auto; /* Make content scrollable vertically */
+  box-sizing: border-box;
 }
 
-/* Close Button for the PayPal Modal */
+.paypal-modal-content {
+  width: 100%;
+}
+
+.paypal-modal-content input {
+  width: 100px;
+  max-width: 100%;
+  margin: 10px 0 20px 40px;
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+#paypal-button-container {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
 .close-modal-btn {
   margin-top: 20px;
   padding: 10px 20px;
@@ -44,155 +70,149 @@
   background-color: #d32f2f;
 }
 
-/* PayPal Button Container */
-#paypal-button-container {
-  margin-top: 20px;
-}
-
-/* Style for the input inside the modal */
-.paypal-modal-content input {
-  width: 100px; /* Reduce input width */
-  margin-top: 10px; /* Adds space between label and input */
-  margin-bottom: 20px; /* Adds space below the input */
-  margin-left: 40px;
-  padding: 8px; /* Padding for better appearance */
-  font-size: 16px; /* Adjust font size */
-  border-radius: 4px; /* Rounded corners */
-  border: 1px solid #ccc; /* Light border */
-}
-
-/* Hide number input arrows for all browsers */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;  /* For WebKit browsers like Chrome/Safari */
-  margin: 0;  /* Remove margin for proper spacing */
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 input[type="number"] {
-  -moz-appearance: textfield; /* For Firefox */
-  appearance: textfield;      /* For other browsers */
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
-/* Animation for the Modal */
 @keyframes fadeIn {
   0% {
     opacity: 0;
     transform: scale(0.9);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
   }
 }
 
+/* ==============================
+   NAVBAR
+============================== */
 
-/* selahnavbar container */
 .selahnavbar {
   width: 100%;
   background-color: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 30px 20px;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
+  box-sizing: border-box;
 }
 
-/* selahnavbar container for layout */
 .selahnavbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
-  flex-wrap: wrap; /* Allows for responsive design */
+  flex-wrap: wrap;
+  box-sizing: border-box;
 }
 
-/* Logo (Text-based) */
-/* .selahnavbar-logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #000;
-  text-transform: uppercase; 
-} */
+/* LOGO */
+
 .selahnavbar-logo {
-  height: 100px; /* Adjust the height of the logo */
-  width: auto; /* Maintain the aspect ratio */
+  height: 100px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-/* Left-aligned links (Desktop) */
+/* ==============================
+   NAVIGATION LINKS
+============================== */
+
 .selahnavbar-links {
   display: flex;
   list-style: none;
   padding: 0;
   margin: 0;
-  flex-direction: row; /* Links in a row by default on larger screens */
-  justify-content: center; /* Center the links horizontally */
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
   width: auto;
 }
 
 .selahnavbar-links li {
-  padding: 10px 20px; /* Horizontal padding between links */
+  padding: 10px 20px;
 }
 
 .selahnavbar-link {
   text-decoration: none;
-  color: black; /* Default text color */
+  color: black;
   font-size: 16px;
   font-weight: 500;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
-.selahnavbar-link:hover {
-  color: #148992; /* Link color on hover */
+.selahnavbar-link:hover,
+.selahnavbar-link.active {
+  color: #148992;
 }
 
 .selahnavbar-link.active {
-  color: #148992; /* Active link color */
-  font-weight: bold; /* Bold active links */
+  font-weight: bold;
 }
 
-/* Right-aligned elements (e.g., user icon, phone number) */
+/* ==============================
+   RIGHT NAVBAR ELEMENTS
+============================== */
+
 .selahnavbar-right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px; /* Space between elements */
+  gap: 20px;
 }
 
-/* User Icon (SVG) */
 .selah-user-icon {
   display: flex;
   align-items: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .selah-user-icon svg {
   width: 30px;
   height: 30px;
-  color: #333; /* Default color */
+  color: #333;
   transition: color 0.3s ease;
 }
 
 .selah-user-icon svg:hover {
-  color: #116f71; /* Change color on hover */
+  color: #116f71;
 }
 
-/* Phone Number with SVG Icon */
+/* PHONE NUMBER */
+
 .phone-number {
   display: flex;
   align-items: center;
-  gap: 10px; /* Space between the icon and phone number */
+  gap: 10px;
   font-size: 16px;
   color: #333;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .phone-number svg {
   width: 30px;
   height: 30px;
+  flex-shrink: 0;
   transition: fill 0.3s ease;
-  color: inherit; /* Inherit text color */
+  color: inherit;
 }
 
 .phone-number:hover {
@@ -200,10 +220,17 @@ input[type="number"] {
 }
 
 .phone-number:hover svg {
-  fill: #116f71; /* Change icon color on hover */
+  fill: #116f71;
 }
 
-/* Book Now Button */
+/* PAY NOW */
+
+.pay-now {
+  cursor: pointer;
+}
+
+/* BOOK NOW */
+
 .book-now-btn {
   background-color: #148992;
   color: white;
@@ -214,17 +241,21 @@ input[type="number"] {
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  white-space: nowrap;
 }
 
 .book-now-btn:hover {
-  background-color: #116f71; /* Darker shade on hover */
+  background-color: #116f71;
 }
 
 .book-now-btn:focus {
   outline: none;
 }
 
-/* selah-hamburger Icon (Mobile) */
+/* ==============================
+   HAMBURGER MENU
+============================== */
+
 .selah-hamburger {
   display: none;
   cursor: pointer;
@@ -232,6 +263,14 @@ input[type="number"] {
   color: #fff;
   border-radius: 10px;
   padding: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selah-hamburger svg {
+  width: 24px;
+  height: 24px;
 }
 
 .selah-hamburger-line {
@@ -253,19 +292,20 @@ input[type="number"] {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Google Login Modal (Centered) */
+/* ==============================
+   GOOGLE LOGIN MODAL
+============================== */
+
 .google-login-modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* background-color: rgba(0, 0, 0, 0.5);  */
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  cursor: pointer; /* Change cursor to pointer to indicate clickable overlay */
+  cursor: pointer;
+  padding: 15px;
+  box-sizing: border-box;
 }
 
 .selah-modal-content {
@@ -274,11 +314,16 @@ input[type="number"] {
   border-radius: 8px;
   text-align: center;
   width: 300px;
-  z-index: 10000; /* Ensure modal content is above the overlay */
-  pointer-events: all; /* Allow interaction with modal content */
+  max-width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10000;
+  pointer-events: all;
+  box-sizing: border-box;
 }
 
-/* Close Modal Button */
+/* CLOSE BUTTON */
+
 .close-modal-btn {
   margin-top: 10px;
   padding: 8px 16px;
@@ -290,30 +335,24 @@ input[type="number"] {
 }
 
 .close-modal-btn:hover {
-  background-color: #e60000; /* Darker red on hover */
+  background-color: #e60000;
 }
 
-/* Logged-In Modal (Top-Right) */
+/* LOGGED IN MODAL */
+
 .google-login-modal.logged-in {
   display: flex;
-  justify-content: flex-end; /* Align to the right */
-  align-items: flex-start; /* Align to the top */
+  justify-content: flex-end;
+  align-items: flex-start;
   padding: 20px;
 }
 
-.selah-modal-content {
-  background-color: white;
-  padding: 20px;
-  border-radius: 8px;
-  text-align: center;
+.google-login-modal.logged-in .selah-modal-content {
   width: 250px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Light shadow for modal */
-  position: relative;
-  z-index: 10000;
-  pointer-events: all;
 }
 
-/* Logout Button in Logged-In Modal */
+/* LOGOUT BUTTON */
+
 .logout-btn {
   background-color: #ff5555;
   color: white;
@@ -326,6 +365,8 @@ input[type="number"] {
 .logout-btn:hover {
   background-color: #e60000;
 }
+
+/* ADMIN LINKS */
 
 .admin-link {
   display: flex;
@@ -344,88 +385,312 @@ input[type="number"] {
 }
 
 .admin-link svg {
-  margin-right: 8px; /* Space between icon and text */
+  margin-right: 8px;
 }
 
-/* Media Queries for Mobile */
-@media (max-width: 768px) {
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .selahnavbar {
+    padding: 20px 15px;
+  }
+
   .selahnavbar-logo {
-    height: 50px; /* Adjust the height of the logo */
-    width: auto; /* Maintain the aspect ratio */
+    height: 70px;
+  }
+
+  .selahnavbar-links li {
+    padding: 10px;
+  }
+
+  .selahnavbar-link {
+    font-size: 14px;
   }
 
   .selahnavbar-right {
-    gap: 0;
+    gap: 12px;
   }
+
+  .phone-number {
+    font-size: 14px;
+    gap: 5px;
+  }
+
+  .phone-number svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .book-now-btn {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .selahnavbar {
+    padding: 15px 20px;
+  }
+
+  .selahnavbar-container {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* LOGO */
+
+  .selahnavbar-logo {
+    height: 50px;
+    width: auto;
+  }
+
+  /* RIGHT SECTION */
+
+  .selahnavbar-right {
+    gap: 0;
+    margin-left: auto;
+    align-items: center;
+  }
+
+  /* USER ICON */
+
+  .selah-user-icon {
+    margin-right: 1.5rem;
+  }
+
+  /* HAMBURGER */
+
+  .selah-hamburger {
+    display: flex;
+    order: 3;
+  }
+
+  /* MOBILE NAVIGATION */
+
   .selahnavbar-links {
     position: absolute;
-    top: 80px;
+    top: 100%;
+    left: 0;
     right: 0;
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 80px);
+    height: calc(100dvh - 80px);
     background-color: white;
     flex-direction: column;
     align-items: center;
-    justify-content: start;
-    transform: translateX(100%); /* Hide off-screen initially */
+    justify-content: flex-start;
+    padding: 20px 0;
+    overflow-y: auto;
+    transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+    box-sizing: border-box;
+    z-index: 999;
   }
 
   .selahnavbar-links.active {
-    transform: translateX(0); /* Slide in on mobile */
+    transform: translateX(0);
   }
 
   .selahnavbar-links li {
     padding: 20px 0;
-    width: 100%; /* Make links full width */
-    text-align: center; /* Center align links */
+    width: 100%;
+    text-align: center;
   }
 
-  .selah-hamburger {
-    display: flex; /* Display selah-hamburger icon */
+  .selahnavbar-link {
+    font-size: 17px;
   }
 
-  /* Right-aligned section (hide on mobile) */
-  .phone-number,
+  /* HIDE DESKTOP PHONE AND BOOK NOW */
+
+  .phone-number:not(.pay-now),
+  .book-now,
   .book-now-btn {
-    display: none !important; /* Hide these on mobile */
+    display: none !important;
   }
 
-  .selah-user-icon {
-    margin-right: 3rem;
-  }
+  /* KEEP PAY NOW VISIBLE */
 
-  /* Close Modal on Outside Click (mobile) */
-  .google-login-modal {
-    z-index: 1000;
-  }
-
-  .google-login-modal:hover {
+  .selahnavbar-right .pay-now {
+    display: flex !important;
+    gap: 8px;
+    font-size: 14px;
+    align-items: center;
+    margin-right: 15px;
     cursor: pointer;
   }
 
-  .google-login-modal .selah-modal-content {
-    pointer-events: all; /* Prevent modal content from closing the modal on click */
-  }
-
-  .pay-now {
-    display: flex !important; /* Ensure these are displayed on mobile */
-    gap: 10px; /* Space between icon and text */
-    font-size: 16px; /* Adjust text size for mobile */
-    align-items: center; /* Align icon and text */
-  }
-
-  /* Ensure Pay Now button and Phone Number have similar styling */
-
   .pay-now svg {
-    width: 24px; /* Adjust size for mobile */
+    width: 24px;
     height: 24px;
   }
 
   .pay-now span {
-    font-size: 14px; /* Adjust font size for mobile */
+    font-size: 14px;
   }
+
+  /* GOOGLE LOGIN MODAL */
+
+  .google-login-modal {
+    z-index: 9999;
+    padding: 15px;
+  }
+
+  .google-login-modal .selah-modal-content {
+    width: 300px;
+    max-width: 100%;
+  }
+
+  .google-login-modal.logged-in {
+    padding: 15px;
+  }
+
+  /* PAYPAL MODAL */
+
+  .paypal-modal-overlay {
+    padding: 15px;
+  }
+
+  .paypal-modal {
+    width: 95%;
+    max-width: 450px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    padding: 18px;
+  }
+
   .paypal-modal-content input {
     margin-left: 10px;
+  }
+
+  #paypal-button-container {
+    width: 100%;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE DEVICES
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .selahnavbar {
+    padding: 12px 12px;
+  }
+
+  .selahnavbar-logo {
+    height: 42px;
+  }
+
+  .selah-user-icon {
+    margin-right: 10px;
+  }
+
+  .selah-user-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .selah-hamburger {
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .selah-hamburger svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .selahnavbar-right .pay-now {
+    margin-right: 10px;
+    gap: 5px;
+  }
+
+  .pay-now svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .pay-now span {
+    font-size: 12px;
+  }
+
+  .selahnavbar-links {
+    height: calc(100vh - 66px);
+    height: calc(100dvh - 66px);
+  }
+
+  .paypal-modal {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .paypal-modal h2 {
+    font-size: 20px;
+  }
+
+  .paypal-modal-content input {
+    width: 100px;
+    font-size: 16px;
+  }
+
+  .selah-modal-content {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .google-login-modal.logged-in .selah-modal-content {
+    width: 250px;
+  }
+}
+
+/* ==============================
+   VERY SMALL MOBILE DEVICES
+============================== */
+
+@media screen and (max-width: 360px) {
+
+  .selahnavbar-logo {
+    height: 36px;
+  }
+
+  .selahnavbar-right .pay-now {
+    margin-right: 7px;
+  }
+
+  .pay-now span {
+    font-size: 11px;
+  }
+
+  .selah-user-icon {
+    margin-right: 7px;
+  }
+
+  .selah-hamburger {
+    padding: 7px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .selahnavbar-links,
+  .selahnavbar-link,
+  .paypal-modal {
+    transition: none;
+    animation: none;
   }
 }
